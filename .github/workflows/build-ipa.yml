@@ -20,7 +20,10 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
           xcodebuild -version
           xcodebuild -downloadComponent MetalToolchain
-          brew install ninja llvm libarchive pkg-config go
+          brew install ninja llvm lld libarchive pkg-config go
+          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix llvm)/bin" >> "$GITHUB_PATH"
+          "$(brew --prefix lld)/bin/ld.lld" --version
           python3 -m venv "$RUNNER_TEMP/minis-venv"
           "$RUNNER_TEMP/minis-venv/bin/pip" install meson
           echo "$RUNNER_TEMP/minis-venv/bin" >> "$GITHUB_PATH"
